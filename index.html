@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<title>Biscuit Tin</title>
+	<link href="style.css" type="text/css" rel="stylesheet">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet">
+<title>Biscuit Tin</title>
+
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 25px; background: white; }
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+  }
+  .gallery-row {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 6px;
+    gap: 15px;        /* spacing between images */
+  }
+
+  /* container for image + caption */
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cell img {
+    display: block;
+    border-radius: 0px;
+    transition: transform 0.2s ease;
+  }
+  
+  
+  .cell img { cursor: zoom-in; }
+
+#lightbox { border: 0; padding: 0; background: #111; color: white; text-align: center; font-family: Poppins, sans-serif; }
+#lightbox::backdrop { background: rgb(0 0 0 / .85); }
+#lightbox img { display: block; max-width: 90vw; max-height: 80vh; margin: auto; }
+#lightbox button { background: none; border: 0; color: white; font-size: 2rem; padding: 0 20px; cursor: pointer; }
+  
+
+ 
+
+</style>
+</head>
+
+<body>
+
+
+
+<h1>Galleries</h1>
+<h2>2026
+</h2>
+
+
+<div class="gallery" id="gallery"></div>
+
+<dialog id="lightbox">
+  <img id="lb-img" alt="">
+  <p id="lb-caption"></p>
+  <button id="lb-prev" aria-label="Previous">‹</button>
+  <button id="lb-close" aria-label="Close">×</button>
+  <button id="lb-next" aria-label="Next">›</button>
+</dialog>
+
+<script>
+/* ---------------- CONFIG ---------------- */
+const targetRowHeight = 450;     // target average row height
+const gap = 15;                   // spacing between items
+const imageFolder = "./galleries-2026/"; // local folder
+const imageList = [
+
+{ file: "IMG_1714.jpeg", caption: "Hayward Gallery" },
+{ file: "IMG_1719.jpeg", caption: "White Cube" },
+{ file: "IMG_1725.jpeg", caption: "Gathering" },
+{ file: "IMG_1726.jpeg", caption: "Gathering" },
+{ file: "IMG_1727.jpeg", caption: "Gathering" },
+{ file: "IMG_1730.jpeg", caption: "Great Pulteney Street Gallery" },
+{ file: "IMG_1747.jpeg", caption: "Lisson Gallery" },
+{ file: "IMG_1757.jpeg", caption: "Palmer Gallery" },
+{ file: "IMG_2034.jpeg", caption: "The Science Gallery" },
+{ file: "IMG_2036.jpeg", caption: "Eames Fine Art" },
+{ file: "IMG_2045.jpeg", caption: "The Drawing Room" },
+{ file: "IMG_2481.jpeg", caption: "Mosaic Rooms" },
+{ file: "IMG_2482.jpeg", caption: "Mosaic Rooms" },
+{ file: "IMG_2486.jpeg", caption: "Mosaic Rooms" },
+{ file: "IMG_3715.jpeg", caption: "Lisson Gallery" },
+{ file: "IMG_3798.jpeg", caption: "Dirimart" },
+{ file: "IMG_3800.jpeg", caption: "Pace Gallery" },
+{ file: "IMG_3809.jpeg", caption: "Gagossian" },
+{ file: "IMG_3810.jpeg", caption: "Gagossian" },
+{ file: "IMG_3811.jpeg", caption: "Gagossian" },
+{ file: "20260516-IMG_3833.jpg", caption: "Flowers Gallery" },
+{ file: "IMG_3834.jpeg", caption: "Waddington Custot" },
+{ file: "IMG_3844.jpeg", caption: "Frith Street Gallery" },
+{ file: "IMG_3845.jpeg", caption: "Frith Street Gallery" },
+{ file: "IMG_3848.jpeg", caption: "TINA" },
+{ file: "IMG_3862.jpeg", caption: "SOAS" },
+{ file: "IMG_3883.jpeg", caption: "James Freeman Gallery" },
+{ file: "IMG_4576.jpeg", caption: "Phillida Reid Gallery" },
+{ file: "IMG_4897.jpeg", caption: "Ben Brown Fine Arts" },
+{ file: "IMG_4907.jpeg", caption: "Thaddaeus Ropac" },
+{ file: "IMG_4911.jpeg", caption: "Thaddaeus Ropac" },
+{ file: "IMG_4916.jpeg", caption: "Thaddaeus Ropac" },
+{ file: "IMG_4917.jpeg", caption: "Thaddaeus Ropac" },
+{ file: "IMG_4921.jpeg", caption: "Thaddaeus Ropac" },
+{ file: "IMG_4928.jpeg", caption: "Gazelli Art House" },
+{ file: "IMG_4929.jpeg", caption: "Skarstedt" },
+{ file: "IMG_4946.jpeg", caption: "Cristea Roberts" },
+{ file: "IMG_4960.jpeg", caption: "Copperfield" },
+{ file: "IMG_4976.jpeg", caption: "Barbican" },
+{ file: "IMG_4979.jpeg", caption: "Barbican" },
+{ file: "IMG_6228.jpeg", caption: "No Show Space" },{ file: "IMG_6233.jpeg", caption: "Herald Street" },{ file: "IMG_6235.jpeg", caption: "Herald Street" },{ file: "IMG_6246.jpeg", caption: "SLQS Gallery" },
+{ file: "IMG_6413.jpeg", caption: "Dirimart" },{ file: "IMG_6416.jpeg", caption: "Huxley Parlour" },{ file: "IMG_6420.jpeg", caption: "Hamilton's" },{ file: "IMG_6423.jpeg", caption: "Ronchini" },{ file: "IMG_6425.jpeg", caption: "Ronchini" },{ file: "IMG_6429.jpeg", caption: "Hauser & Wirth" },{ file: "IMG_6436.jpeg", caption: "Heni" },
+{ file: "IMG_6437.jpeg", caption: "Heni" },{ file: "IMG_6441.jpeg", caption: "Goodman Gallery" },{ file: "IMG_6442.jpeg", caption: "Goodman Gallery" },{ file: "IMG_6458.jpeg", caption: "Cristea Roberts" },{ file: "IMG_6461.jpeg", caption: "Cristea Roberts" },{ file: "IMG_6463.jpeg", caption: "Cristea Roberts" },
+{ file: "IMG_6641.jpeg", caption: "Hypha Galleries, South Bank" },{ file: "IMG_6642.jpeg", caption: "Hypha Galleries, South Bank" },{ file: "IMG_6643.jpeg", caption: "Hypha Galleries, South Bank" },{ file: "IMG_6778.jpeg", caption: "Rhodes Gallery" },{ file: "IMG_6779.jpeg", caption: "Rhodes Gallery" },
+{ file: "IMG_6780.jpeg", caption: "Rhodes Gallery" },{ file: "IMG_6790.jpeg", caption: "SOAS" },
+{ file: "IMG_6791.jpeg", caption: "SOAS" },{ file: "IMG_6795.jpeg", caption: "October Gallery" },{ file: "IMG_6829.jpeg", caption: "Wellcome Collection" },
+{ file: "IMG_6833.jpeg", caption: "Wellcome Collection" },
+{ file: "IMG_6937.jpeg", caption: "Pace" },{ file: "IMG_6939.jpeg", caption: "Hanina Fine Arts" },{ file: "IMG_6940.jpeg", caption: "Hanina Fine Arts" },{ file: "IMG_6942.jpeg", caption: "Belmacz Gallery" },{ file: "IMG_6943.jpeg", caption: "Belmacz Gallery" },
+{ file: "IMG_7004.jpeg", caption: "Grimm" },{ file: "IMG_7005.jpeg", caption: "Grimm" },{ file: "IMG_7008.jpeg", caption: "14 Bury Street" },{ file: "IMG_7012.jpeg", caption: "14 Bury Street" },{ file: "IMG_7014.jpeg", caption: "David Zwirner" },{ file: "IMG_7015.jpeg", caption: "David Zwirner" },{ file: "IMG_7016.jpeg", caption: "David Zwirner" },{ file: "IMG_7019.jpeg", caption: "David Zwirner" },{ file: "IMG_7020.jpeg", caption: "David Zwirner" },{ file: "IMG_7021.jpeg", caption: "David Zwirner" },{ file: "IMG_7022.jpeg", caption: "David Zwirner" },{ file: "IMG_7023.jpeg", caption: "David Zwirner" },{ file: "IMG_7031.jpeg", caption: "Sprovieri" },{ file: "IMG_7033.jpeg", caption: "Sprovieri" },
+
+];
+
+/* -------------- LOAD IMAGES -------------- */
+const gallery = document.getElementById("gallery");
+
+imageList.forEach(item => {
+  const img = document.createElement("img");
+  img.src = imageFolder + "thumbs/" + item.file;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "cell";
+
+  const caption = document.createElement("div");
+  caption.className = "caption";
+  caption.textContent = item.caption; // customize if needed
+
+  wrapper.appendChild(img);
+  wrapper.appendChild(caption);
+  gallery.appendChild(wrapper);
+
+  img.onload = justifyImages;
+});
+
+
+
+/* ----------- JUSTIFIED LAYOUT ----------- */
+function justifyImages() {
+  const cells = Array.from(gallery.querySelectorAll(".cell"));
+  if (!cells.length) return;
+
+  gallery.innerHTML = ""; // clear layout before rebuilding
+
+  const maxWidth = gallery.clientWidth - 12;
+  let row = [];
+  let rowAspect = 0;
+
+  cells.forEach((cell, i) => {
+    const img = cell.querySelector("img");
+    const aspect = img.naturalWidth / img.naturalHeight;
+
+    row.push(cell);
+    rowAspect += aspect;
+
+    const rowWidth = rowAspect * targetRowHeight + (row.length - 1) * gap;
+    
+    
+
+    // full row, or last image
+    if (rowWidth >= maxWidth || i === cells.length - 1) {
+      const rowDiv = document.createElement("div");
+      rowDiv.className = "gallery-row";
+
+      // row height scaling so row fits perfectly
+      const scale = (maxWidth - (row.length - 1) * gap) /
+                    (rowAspect * targetRowHeight);
+      const newHeight = targetRowHeight * scale;
+
+      row.forEach(cell => {
+        const img = cell.querySelector("img");
+        const width = newHeight * (img.naturalWidth / img.naturalHeight);
+
+        // size wrapper and image
+        cell.style.width = `${width}px`;
+        img.style.width = `${width}px`;
+        img.style.height = `${newHeight}px`;
+
+        rowDiv.appendChild(cell);
+      });
+
+      gallery.appendChild(rowDiv);
+
+      row = [];
+      rowAspect = 0;
+    }
+  });
+}
+
+/* ----------- RESIZE HANDLING ----------- */
+window.addEventListener("resize", () => {
+  clearTimeout(window._resizeTimer);
+  window._resizeTimer = setTimeout(justifyImages, 200);
+});
+
+/* -------------- LIGHTBOX -------------- */
+const box = document.getElementById("lightbox");
+let current = 0;
+
+function show(i) {
+  current = (i + imageList.length) % imageList.length; // wraps around
+  const item = imageList[current];
+  const big = document.getElementById("lb-img");
+  big.src = imageFolder + item.file;
+  big.alt = item.caption;
+  document.getElementById("lb-caption").textContent = item.caption;
+}
+
+gallery.addEventListener("click", e => {
+  const img = e.target.closest(".cell img");
+  if (!img) return;
+  show(imageList.findIndex(item => img.src.endsWith("/" + item.file)));
+  box.showModal();
+});
+
+document.getElementById("lb-prev").onclick = () => show(current - 1);
+document.getElementById("lb-next").onclick = () => show(current + 1);
+document.getElementById("lb-close").onclick = () => box.close();
+box.addEventListener("click", e => { if (e.target === box) box.close(); });
+box.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") show(current - 1);
+  if (e.key === "ArrowRight") show(current + 1);
+});
+</script>
+
+</body>
+</html>
